@@ -5,38 +5,56 @@
 @section('content')
 <section class="articles-section" style="margin-top: 80px;">
     <div class="container">
-        <div class="modal-content" style="position: relative; display: block; max-width: 900px; margin: 0 auto;">
-            <div class="modal-header">
-                <h2 id="modalTitle">{{ $article->title }}</h2>
-                <a href="{{ route('articles.index') }}" class="modal-close" style="text-decoration: none;">✕</a>
-            </div>
-            <div class="modal-body">
-                <div class="modal-meta">
-                    <span class="modal-author">{{ $article->author }}</span>
-                    <span class="modal-date">{{ $article->date->format('d F Y') }}</span>
-                    <span class="modal-category">{{ $article->category }}</span>
-                </div>
-                <div class="modal-image">
-                    <img src="{{ asset($article->image) }}" alt="{{ $article->title }}">
-                </div>
-                <div class="modal-text">
-                    {{ $article->content }}
-                </div>
-                
-                @if(auth()->check())
-                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
-                    <a href="{{ route('articles.edit', $article) }}" class="cta-btn" style="text-decoration: none; display: inline-block; padding: 0.75rem 1.5rem;">
-                        Edit Article
+        <div class="article-detail">
+            <!-- Back Button -->
+            <div class="detail-header">
+                <a href="{{ route('articles.index') }}" class="back-btn">
+                    <span>←</span> Back to Articles
+                </a>
+                <div class="detail-actions">
+                    <a href="{{ route('articles.edit', $article) }}" class="btn-edit">
+                        <span>✏️</span> Edit
                     </a>
-                    <form action="{{ route('articles.destroy', $article) }}" method="POST" onsubmit="return confirm('Are you sure?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="cta-btn" style="background: #dc2626; border: none; cursor: pointer;">
-                            Delete Article
-                        </button>
-                    </form>
                 </div>
-                @endif
+            </div>
+
+            <!-- Article Header -->
+            <div class="detail-meta">
+                <span class="detail-category">{{ ucfirst($article->category) }}</span>
+                <h1 class="detail-title">{{ $article->title }}</h1>
+                <div class="detail-info">
+                    <span class="detail-author">👤 {{ $article->author }}</span>
+                    <span class="detail-date">📅 {{ $article->date->format('d F Y') }}</span>
+                    <span class="detail-time">🕒 {{ $article->read_time }}</span>
+                </div>
+            </div>
+
+            <!-- Article Image -->
+            <div class="detail-image">
+                <img src="{{ asset($article->image) }}" alt="{{ $article->title }}">
+            </div>
+
+            <!-- Article Summary -->
+            <div class="detail-summary">
+                <p>{{ $article->summary }}</p>
+            </div>
+
+            <!-- Article Content -->
+            <div class="detail-content">
+                {!! nl2br(e($article->content)) !!}
+            </div>
+
+            <!-- Article Footer -->
+            <div class="detail-footer">
+                <div class="detail-tags">
+                    <span class="tag">{{ ucfirst($article->category) }}</span>
+                </div>
+                <div class="detail-share">
+                    <span>Share this article:</span>
+                    <a href="#" class="share-btn">📘</a>
+                    <a href="#" class="share-btn">🐦</a>
+                    <a href="#" class="share-btn">💼</a>
+                </div>
             </div>
         </div>
     </div>

@@ -22,7 +22,12 @@
                         <a href="{{ route('articles.index') }}" class="nav-link {{ request()->routeIs('articles.index') ? 'active' : '' }}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('articles.index') }}#articles" class="nav-link">Article</a>
+                        <a href="{{ route('articles.index') }}#articles" class="nav-link">Articles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('articles.create') }}" class="nav-link {{ request()->routeIs('articles.create') ? 'active' : '' }}">
+                            ➕ Add Article
+                        </a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ route('articles.index') }}#about" class="nav-link">About Us</a>
@@ -49,6 +54,26 @@
     </header>
 
     <main class="main">
+        @if(session('success'))
+            <div class="alert-container">
+                <div class="container">
+                    <div class="alert alert-success">
+                        <span>✓</span> {{ session('success') }}
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert-container">
+                <div class="container">
+                    <div class="alert alert-error">
+                        <span>✕</span> {{ session('error') }}
+                    </div>
+                </div>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
@@ -73,6 +98,7 @@
                     <ul class="footer-links">
                         <li><a href="{{ route('articles.index') }}">Home</a></li>
                         <li><a href="{{ route('articles.index') }}#articles">Articles</a></li>
+                        <li><a href="{{ route('articles.create') }}">Add Article</a></li>
                         <li><a href="{{ route('articles.index') }}#about">About Us</a></li>
                     </ul>
                 </div>

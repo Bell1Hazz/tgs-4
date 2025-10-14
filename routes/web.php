@@ -17,6 +17,3 @@ Route::prefix('articles')->group(function () {
     Route::put('/{article}', [ArticleController::class, 'update'])->name('articles.update');
     Route::delete('/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 });
-
-// Atau bisa menggunakan resource route (lebih simple)
-// Route::resource('articles', ArticleController::class);
